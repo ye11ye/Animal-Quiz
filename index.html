@@ -1,199 +1,290 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Animal Quiz</title>
-        <style>
+<head>
+    <title>Animal Quiz</title>
 
-    body {
-        background-color: #e8f5e9;
-        font-family: Arial, sans-serif;
-        text-align: center;
-    }
+    <style>
+        body {
+            background-color: #e8f5e9;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
 
-    h1 {
-        color: #2e7d32;
-        font-size: 45px;
-    }
+        h1 {
+            color: #2e767d;
+            font-size: 45px;
+        }
 
-    h2 {
-        color: #555;
-    }
+        h2 {
+            color: #555;
+        }
 
-    p {
-        font-size: 20px;
-        font-weight: bold;
-        color: #333;
-    }
+        p {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
 
-    button {
-        background-color: #4caf50;
-        color: white;
-        border: none;
-        padding: 12px 22px;
-        margin: 5px;
-        border-radius: 8px;
-        font-size: 18px;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background-color: #2e7d32;
         button {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-}
+            background-color: #1db7a0;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            margin: 5px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
 
-button img {
-    width: 70px;
-    height: 50px;
-    object-fit: cover;
-    border-radius: 6px;
-}
-    }
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-</style>
-    </head>
-    <body>
-        <h1>Animal Quiz</h1>
-        <h2>Choose the correct answer
+        button:hover {
+            background-color: #1bab1d;
+        }
 
-    </h2>
-    <p>1. Which mammal have the hability to fly?</p>
-    <button>
-    <img src="images/elefant.webp" alt="Elephant">
-    Elephant
-</button>
+        button img {
+            width: 70px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
 
-<button>
-    <img src="images/bat.webp" alt="Bat">
-    Bat
-</button>
+        #scoreBox {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
 
-<button>
-    <img src="images/eagle.webp" alt="Eagle">
-    Eagle
-</button>
+        #finalScore {
+            font-size: 30px;
+            color: #2e767d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Animal Quiz</h1>
+    <h2>Choose the correct answer</h2>
+
+    <p>1. Which mammal has the ability to fly?</p>
+
+    <button onclick="checkAnswer(this, false, 1)">
+        <img src="images/elefant.webp" alt="Elephant">
+        Elephant
+    </button>
+
+    <button onclick="checkAnswer(this, true, 1)">
+        <img src="images/bat.webp" alt="Bat">
+        Bat
+    </button>
+
+    <button onclick="checkAnswer(this, false, 1)">
+        <img src="images/eagle.webp" alt="Eagle">
+        Eagle
+    </button>
+
 
     <p>2. Which animal has the most brains?</p>
-    <button>
-    <img src="images/octopus.webp" alt="Octopus">
-    Octopus
-</button>
 
-<button>
-    <img src="images/dog.webp" alt="Dog">
-    Dog
-</button>
+    <button onclick="checkAnswer(this, false, 2)">
+        <img src="images/cat.webp" alt="Cat">
+        Cat
+    </button>
 
-<button>
-    <img src="images/cat.webp" alt="Cat">
-    cat
-</button>
+    <button onclick="checkAnswer(this, true, 2)">
+        <img src="images/octopus.webp" alt="Octopus">
+        Octopus
+    </button>
+
+    <button onclick="checkAnswer(this, false, 2)">
+        <img src="images/dog.webp" alt="Dog">
+        Dog
+    </button>
+
 
     <p>3. Which animal is the fastest?</p>
-    <button>
-    <img src="images/cheetah.webp" alt="Cheetah">
-    Cheetah
-</button> <button>
-    <img src="images/horse.webp" alt="Horse">
-    Horse
-</button> <button>
-    <img src="images/lion.webp" alt="Lion">
-    Lion
-</button>
+
+    <button onclick="checkAnswer(this, true, 3)">
+        <img src="images/cheetah.webp" alt="Cheetah">
+        Cheetah
+    </button>
+
+    <button onclick="checkAnswer(this, false, 3)">
+        <img src="images/horse.webp" alt="Horse">
+        Horse
+    </button>
+
+    <button onclick="checkAnswer(this, false, 3)">
+        <img src="images/lion.webp" alt="Lion">
+        Lion
+    </button>
+
 
     <p>4. Which animal is the largest?</p>
-    <button>
-    <img src="images/blue whale.webp" alt="Blue Whale">
-    Blue Whale
-</button>
-    <button>
-    <img src="images/elefant.webp" alt="Elephant">
-    Elephant
-</button> 
-<button>
-    <img src="images/giraffe.webp" alt="Giraffe">
-    Giraffe
-</button>
+
+    <button onclick="checkAnswer(this, false, 4)">
+        <img src="images/elefant.webp" alt="Elephant">
+        Elephant
+    </button>
+
+    <button onclick="checkAnswer(this, false, 4)">
+        <img src="images/giraffe.webp" alt="Giraffe">
+        Giraffe
+    </button>
+
+    <button onclick="checkAnswer(this, true, 4)">
+        <img src="images/blue whale.webp" alt="Blue Whale">
+        Blue Whale
+    </button>
+
 
     <p>5. Which animal is the smartest?</p>
-    <button>
-    <img src="images/dolphin.webp" alt="Dolphin">
-    Dolphin
-</button> <button>
-    <img src="images/chimpanzee.webp" alt="Chimpanzee">
-    Chimpanzee
-</button> <button>
-    <img src="images/parrot.webp" alt="Parrot">
-    Parrot
-</button>
+
+    <button onclick="checkAnswer(this, false, 5)">
+        <img src="images/chimpanzee.webp" alt="Chimpanzee">
+        Chimpanzee
+    </button>
+
+    <button onclick="checkAnswer(this, false, 5)">
+        <img src="images/parrot.webp" alt="Parrot">
+        Parrot
+    </button>
+
+    <button onclick="checkAnswer(this, true, 5)">
+        <img src="images/dolphin.webp" alt="Dolphin">
+        Dolphin
+    </button>
+
 
     <p>6. Which animal is the most poisonous?</p>
-    <button>
-    <img src="images/frog.webp" alt="Frog">
-    Frog
-</button> <button>
-    <img src="images/snake.webp" alt="Snake">
-    Snake
-</button> <button>
-    <img src="images/scorpion.webp" alt="Scorpion">
-    Scorpion
-</button>
+
+    <button onclick="checkAnswer(this, true, 6)">
+        <img src="images/frog.webp" alt="Frog">
+        Frog
+    </button>
+
+    <button onclick="checkAnswer(this, false, 6)">
+        <img src="images/snake.webp" alt="Snake">
+        Snake
+    </button>
+
+    <button onclick="checkAnswer(this, false, 6)">
+        <img src="images/scorpion.webp" alt="Scorpion">
+        Scorpion
+    </button>
+
 
     <p>7. Which animal is the most dangerous?</p>
-    <button>
-    <img src="images/crocodile.webp" alt="Crocodile">
-    Crocodile
-</button> <button>
-    <img src="images/lion.webp" alt="Lion">
-    Lion
-</button> <button>
-    <img src="images/shark.webp" alt="Shark">
-    Shark
-</button>
+
+    <button onclick="checkAnswer(this, false, 7)">
+        <img src="images/lion.webp" alt="Lion">
+        Lion
+    </button>
+
+    <button onclick="checkAnswer(this, true, 7)">
+        <img src="images/crocodile.webp" alt="Crocodile">
+        Crocodile
+    </button>
+
+    <button onclick="checkAnswer(this, false, 7)">
+        <img src="images/shark.webp" alt="Shark">
+        Shark
+    </button>
+
 
     <p>8. Which animal is the most colorful?</p>
-    <button>
-    <img src="images/peacock.webp" alt="Peacock">
-    Peacock
-</button> <button>
-    <img src="images/chameleon.webp" alt="Chameleon">
-    Chameleon
-</button> <button>
-    <img src="images/butterfly.webp" alt="Butterfly">
-    Butterfly
-</button>
+
+    <button onclick="checkAnswer(this, false, 8)">
+        <img src="images/chameleon.webp" alt="Chameleon">
+        Chameleon
+    </button>
+
+    <button onclick="checkAnswer(this, true, 8)">
+        <img src="images/peacock.webp" alt="Peacock">
+        Peacock
+    </button>
+
+    <button onclick="checkAnswer(this, false, 8)">
+        <img src="images/butterfly.webp" alt="Butterfly">
+        Butterfly
+    </button>
+
 
     <p>9. Which animal is the most social?</p>
-    <button>
-    <img src="images/elefant.webp" alt="Elephant">
-    Elephant
-</button> 
-<button>
-    <img src="images/dolphin.webp" alt="Dolphin">
-    Dolphin
-</button>
- <button>
-    <img src="images/ant.webp" alt="Ant">
-    Ant
-</button>
+
+    <button onclick="checkAnswer(this, false, 9)">
+        <img src="images/dolphin.webp" alt="Dolphin">
+        Dolphin
+    </button>
+
+    <button onclick="checkAnswer(this, false, 9)">
+        <img src="images/ant.webp" alt="Ant">
+        Ant
+    </button>
+
+    <button onclick="checkAnswer(this, true, 9)">
+        <img src="images/elefant.webp" alt="Elephant">
+        Elephant
+    </button>
+
 
     <p>10. Which animal is the most intelligent?</p>
-    <button>
-    <img src="images/chimpanzee.webp" alt="Chimpanzee">
-    Chimpanzee
-</button> <button>
-    <img src="images/dolphin.webp" alt="Dolphin">
-    Dolphin
-</button> <button>
-    <img src="images/parrot.webp" alt="Parrot">
-    Parrot
-</button>    
 
-    <body> 
-    </body>
+    <button onclick="checkAnswer(this, true, 10)">
+        <img src="images/chimpanzee.webp" alt="Chimpanzee">
+        Chimpanzee
+    </button>
+
+    <button onclick="checkAnswer(this, false, 10)">
+        <img src="images/dolphin.webp" alt="Dolphin">
+        Dolphin
+    </button>
+
+    <button onclick="checkAnswer(this, false, 10)">
+        <img src="images/parrot.webp" alt="Parrot">
+        Parrot
+    </button>
 
 
+    <div id="scoreBox">
+        <h2 id="finalScore"></h2>
+    </div>
 
+
+    <script>
+
+        let score = 0;
+        let answeredQuestions = [];
+
+        function checkAnswer(button, isCorrect, questionNumber) {
+
+            if (answeredQuestions.includes(questionNumber)) {
+                return;
+            }
+
+            answeredQuestions.push(questionNumber);
+
+            if (isCorrect) {
+                score++;
+
+                button.style.backgroundColor = "green";
+                button.innerHTML += " ✅ Correct!";
+            } 
+            else {
+                button.style.backgroundColor = "red";
+                button.innerHTML += " ❌ Incorrect";
+            }
+
+            if (answeredQuestions.length === 10) {
+
+                document.getElementById("finalScore").innerHTML =
+                    "🎉 Quiz Complete! Your Score: " + score + " / 10";
+            }
+        }
+
+    </script>
+
+</body>
 </html>
